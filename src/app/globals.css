@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+ * Warm palette: cream ground, warm brown ink, a deep teal accent for actions.
+ * Risk colours are warm too (terracotta, amber, sage, plum) and always appear
+ * with a text label, never as the only signal.
+ */
+:root {
+  --bg: oklch(97.6% 0.012 80);
+  --surface: oklch(99.4% 0.005 80);
+  --surface-2: oklch(95% 0.014 78);
+  --border: oklch(89.5% 0.018 75);
+  --fg: oklch(26% 0.025 50);
+  --muted: oklch(50% 0.025 55);
+  --accent: oklch(47% 0.085 195);
+  --accent-fg: oklch(98.5% 0.01 90);
+
+  --risk: oklch(52% 0.16 35);
+  --risk-soft: oklch(94% 0.035 45);
+  --warn: oklch(51% 0.12 62);
+  --warn-soft: oklch(94.5% 0.05 85);
+  --ok: oklch(50% 0.09 150);
+  --ok-soft: oklch(94.5% 0.035 140);
+  --ghost: oklch(48% 0.1 330);
+  --ghost-soft: oklch(94.5% 0.03 340);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(20% 0.012 55);
+    --surface: oklch(24% 0.014 55);
+    --surface-2: oklch(28% 0.016 55);
+    --border: oklch(35% 0.018 55);
+    --fg: oklch(94% 0.012 80);
+    --muted: oklch(73% 0.02 70);
+    --accent: oklch(76% 0.09 190);
+    --accent-fg: oklch(20% 0.03 200);
+
+    --risk: oklch(72% 0.14 38);
+    --risk-soft: oklch(31% 0.06 38);
+    --warn: oklch(80% 0.12 78);
+    --warn-soft: oklch(32% 0.05 72);
+    --ok: oklch(76% 0.1 150);
+    --ok-soft: oklch(30% 0.04 150);
+    --ghost: oklch(76% 0.09 330);
+    --ghost-soft: oklch(31% 0.045 330);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-risk: var(--risk);
+  --color-risk-soft: var(--risk-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ghost: var(--ghost);
+  --color-ghost-soft: var(--ghost-soft);
+  --font-sans: var(--font-sans-face), system-ui, sans-serif;
+  --font-display: var(--font-display-face), Georgia, serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans-face), system-ui, sans-serif;
+  font-size: 16px;
+}
+
+/* Headlines in the soft serif; small section labels stay in the sans for scanability. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display-face), Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--accent) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
