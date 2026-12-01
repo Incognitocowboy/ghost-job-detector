@@ -2,7 +2,7 @@
 
 **Is this job real?** Paste a job posting, or a Greenhouse, Lever or Ashby link, and get a scam-risk score and a ghost-job score. Every flag comes with a plain-English reason and the exact text that triggered it.
 
-> 🔗 **Live demo:** _add your Vercel URL here_ · 🎥 _add a 30-second GIF here_
+> 🔗 **Live demo:** [ghost-job-detector-app.vercel.app](https://ghost-job-detector-app.vercel.app) · 🎥 _add a 30-second GIF here_
 
 Job seekers lose money to fake recruiters and time to listings that were never going to be filled. Job boards show you one page at a time, so they can't tell you that a posting has been reposted four times since June. This app remembers.
 
